@@ -1,40 +1,75 @@
 import Link from "next/link";
 
-const challengePillars = [
+const systemChallenges = [
   [
-    "Two-Sided Marketplace Balance",
-    "Designing for two opposing needs: homeowners want fast, transparent pricing without hassle, while professionals need qualified local leads and clear job specs before committing.",
+    "Preventing Off-Platform Leakage",
+    "If in-chat negotiation feels slower or more rigid than WhatsApp, users exchange phone numbers and bypass the platform—losing payment protection and Leroy Merlin’s guarantee.",
   ],
   [
-    "High-Friction Quote & Chat Flow",
-    "Services rarely have a flat SKU price. Users needed an integrated space to describe their project, chat directly, negotiate estimates, and formalize agreements without leaving the platform.",
+    "Asynchronous Dual-Role Ergonomics",
+    "A homeowner browses from home seeking reassurance, while a professional replies between job sites on mobile. The interface had to support fast, low-friction actions for two radically different contexts.",
   ],
   [
-    "Brand Trust & Risk Reduction",
-    "Overcoming the fear of letting a stranger into your home by surfacing verified ratings (4.8/5), upfront pricing rules, and the Leroy Merlin satisfaction guarantee at every decision point.",
+    "Managing Multi-State Negotiations",
+    "A single conversation can contain multiple rounds of date proposals, custom quotes, counter-offers, and scope edits. Without clear state visibility, users lose track of who needs to act next.",
   ],
 ] as const;
 
-const lifecycleStages = [
-  ["01", "Search & Geo-Match", "Service + Postal Code intent", "Local service area & availability"],
-  ["02", "Select & Compare", "Verified ratings 4.8/5 & specialties", "Profile credibility & past reviews"],
-  ["03", "Chat & Negotiate", "In-platform messaging & photo sharing", "Scope clarification & custom quote"],
-  ["04", "Schedule Visit", "Flexible date/time slot selection", "Calendar confirmation & job prep"],
-  ["05", "Online Payment", "Upfront/agreed price + Leroy Merlin Guarantee", "Protected payout & review loop"],
+const transactionStages = [
+  {
+    number: "01",
+    title: "Job Brief & Geo-Match",
+    client: "Client submits scope + photos + postal code",
+    pro: "Matching professionals receive a qualified request",
+    state: "Request Sent",
+    owner: "Client → Pro",
+  },
+  {
+    number: "02",
+    title: "Conversational Scoping",
+    client: "Clarifies needs and shares additional context",
+    pro: "Asks follow-up questions and reviews attachments",
+    state: "Active Negotiation",
+    owner: "Client ↔ Pro",
+  },
+  {
+    number: "03",
+    title: "Interactive Quote & Slot Cards",
+    client: "Reviews proposal; can Accept or Counter",
+    pro: "Proposes price + visit window; can revise terms",
+    state: "Proposal Lifecycle",
+    owner: "Client ↔ Pro",
+  },
+  {
+    number: "04",
+    title: "Locked Agreement & Checkout",
+    client: "Confirms the booking summary and pays online",
+    pro: "Receives the agreed scope, price, and appointment",
+    state: "Pending Escrow Payment",
+    owner: "Client → Pro",
+  },
+  {
+    number: "05",
+    title: "Service Execution & Guarantee",
+    client: "Confirms completion and leaves a verified review",
+    pro: "Completes the visit and receives protected payout",
+    state: "Completed",
+    owner: "Client ↔ Pro",
+  },
 ] as const;
 
 const decisions = [
   [
-    "Decision 01 · Dual-Input Hero Search (What + Where)",
-    "Home services are strictly local. Instead of burying location filtering deep in results, we anchored the primary hero around a two-field intent bar (Service + Postal Code) paired with one-tap visual trade categories—cutting time-to-relevant-pros on mobile.",
+    "Actionable Cards vs. Free-Text Ambiguity",
+    'Free text creates misunderstandings ("Did we agree on €120 with materials or without?"). We designed structured Proposal Cards inside the chat stream—separating price breakdown, visit date/time, and status badges so every agreement is unambiguous and auditable.',
   ],
   [
-    "Decision 02 · Structured Negotiation Inside Chat",
-    "Unstructured chat leads to endless back-and-forth and off-platform leakage. We embedded structured quote proposals and visit scheduling directly inside the conversation flow so expectations and prices are locked before the visit.",
+    "Explicit Turn-Taking (\"Whose Turn Is It?\")",
+    'In asynchronous negotiations, drop-off happens when neither side knows if they are waiting on a reply or an approval. Each thread surfaces clear contextual prompts and state indicators ("Waiting for pro’s quote" vs. "Review proposed date") to keep momentum moving toward booking.',
   ],
   [
-    "Decision 03 · Trust Signals at Peak Anxiety Moments",
-    'Rather than relegating legal/brand reassurance to the footer, we surfaced verified customer scores (4.8/5), "price in advance" commitments, and Leroy Merlin’s guarantee right next to quote acceptance and payment CTAs.',
+    "High-Intent Discovery + Upfront Trust",
+    "On the public web redesign, we paired a dual-input hero (Service + Postal Code) with immediate trust anchors—verified 4.8/5 ratings, upfront pricing rules, and Leroy Merlin’s satisfaction guarantee—driving higher-intent leads into the chat funnel.",
   ],
 ] as const;
 
@@ -48,7 +83,7 @@ export default function HogamiPage() {
         <div className="mx-auto max-w-[1120px] px-5 py-16 sm:px-8 sm:py-20 lg:px-12">
           <p className="mono-label">LEROY MERLIN · TWO-SIDED SERVICE MARKETPLACE · LIVE PRODUCT</p>
           <h1 className="mt-5 max-w-4xl text-4xl font-semibold leading-[1.08] tracking-[-0.04em] sm:text-5xl lg:text-6xl">
-            Redesigning a two-sided home services marketplace from discovery to trusted booking
+            Architecting a transactional chat &amp; booking engine for a two-sided home services marketplace
           </h1>
           <div className="mt-8 flex flex-wrap items-center gap-3">
             <span className="rounded-full border border-[#454542] px-3 py-1.5 text-xs font-medium text-[#D0CDC6]">
@@ -70,9 +105,9 @@ export default function HogamiPage() {
         <dl className="mx-auto grid max-w-[1120px] grid-cols-1 border-b border-[#353432] px-5 sm:grid-cols-2 sm:px-8 lg:grid-cols-4 lg:px-12">
           {[
             ["Role", "Senior Product Designer"],
-            ["Ownership & Scope", "Web Redesign, End-to-End Booking Funnel & Two-Sided Marketplace UX"],
-            ["Platforms", "Responsive Web (Desktop & Mobile)"],
-            ["Core Impact", "Streamlined search-to-booking conversion backed by Leroy Merlin guarantee"],
+            ["Ownership & Scope", "End-to-End Marketplace UX, Conversational Negotiation & State Architecture"],
+            ["Platforms", "Responsive Web (Client & Pro Dual-Role Experience)"],
+            ["Core Impact", "Unified discovery, in-chat quote/appointment negotiation & protected checkout"],
           ].map(([label, value], index) => (
             <div
               key={label}
@@ -87,15 +122,15 @@ export default function HogamiPage() {
 
       <div className="mx-auto max-w-[1120px] px-5 sm:px-8 lg:px-12">
         <section className="py-16 sm:py-24">
-          <p className="mono-label">01. Context & Challenge</p>
+          <p className="mono-label">01. Context & Core Product Challenge</p>
           <h2 className="mt-4 max-w-3xl text-3xl font-semibold tracking-[-0.03em] sm:text-4xl">
-            Home services aren’t an e-commerce cart—they’re a negotiation built on trust.
+            The hardest part isn’t finding a professional—it’s negotiating price and time without breaking trust.
           </h2>
           <p className="case-copy mt-7">
-            Hogami is Leroy Merlin’s home-services marketplace connecting homeowners with vetted local professionals. Unlike standard retail e-commerce, hiring a plumber, painter, or installer involves uncertainty around scope, pricing, and reliability. The challenge was twofold: redesigning the public web experience to drive high-intent discovery while architecting the end-to-end transactional flow across two distinct user groups—clients seeking reliable help and professionals managing leads, quotes, and bookings.
+            Hogami is Leroy Merlin’s two-sided marketplace connecting homeowners with vetted local professionals. Unlike retail e-commerce with fixed SKUs, home services are inherently ambiguous: every job requires scoping, back-and-forth clarification, price negotiation, and mutual calendar alignment. Redesigning Hogami meant solving both the public acquisition experience and the complex transactional core where clients and professionals negotiate.
           </p>
           <div className="mt-8 grid gap-3 lg:grid-cols-3">
-            {challengePillars.map(([title, copy]) => (
+            {systemChallenges.map(([title, copy]) => (
               <article key={title} className="rounded-xl border border-[#292929] bg-[#0B0B0B] p-6">
                 <h3 className="mono-label text-[#AAA79F]">{title}</h3>
                 <p className="mt-5 text-sm leading-6 text-[#C0BDB6]">{copy}</p>
@@ -105,40 +140,67 @@ export default function HogamiPage() {
         </section>
 
         <section className="border-t border-[#353432] py-16 sm:py-24">
-          <p className="mono-label">02. Marketplace Architecture</p>
+          <p className="mono-label">02. System Architecture</p>
           <h2 className="mt-4 max-w-3xl text-3xl font-semibold tracking-[-0.03em] sm:text-4xl">
-            Connecting demand and supply across five core stages.
+            Turning free-text chat into a structured transactional state machine.
           </h2>
           <p className="case-copy mt-7">
-            We structured the product around a synchronized five-stage lifecycle that guides homeowners from initial intent to secure online payment while giving professionals the tools to respond, quote, and schedule efficiently:
+            Instead of treating messaging and booking as separate flows, we embedded structured, interactive action cards directly inside the conversation thread—allowing both parties to propose, counter, and lock agreements without leaving the chat context:
           </p>
+
           <div className="mt-8 overflow-hidden rounded-xl border border-[#292929] bg-[#0B0B0B] p-4 sm:p-6">
-            <div className="mb-5 grid gap-3 sm:grid-cols-2">
-              <p className="mono-label text-[#D0CDC6]"><span className="mr-2 text-[#C99A72]">●</span>Client / Homeowner Track</p>
-              <p className="mono-label text-[#D0CDC6]"><span className="mr-2 text-[#8F9B8C]">●</span>Vetted Professional Track</p>
+            <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
+              <p className="mono-label text-[#D0CDC6]">In-Chat Transactional Thread</p>
+              <div className="flex flex-wrap gap-2 text-[10px]">
+                <span className="rounded-full border border-[#493A30] bg-[#171412] px-2.5 py-1 text-[#C99A72]">Client</span>
+                <span className="rounded-full border border-[#374035] bg-[#121612] px-2.5 py-1 text-[#8F9B8C]">Professional</span>
+                <span className="rounded-full border border-[#353432] px-2.5 py-1 text-[#AAA79F]">System state</span>
+              </div>
             </div>
+
             <div className="grid gap-3">
-              {lifecycleStages.map(([number, title, clientCopy, proCopy], index) => (
+              {transactionStages.map(({ number, title, client, pro, state, owner }, index) => (
                 <article key={number} className="rounded-lg border border-[#333333] bg-[#111111] p-4 sm:p-5">
-                  <div className="mb-4 flex items-baseline gap-3">
-                    <span className="mono-label text-[#8F9B8C]">{number}</span>
-                    <h3 className="text-sm font-semibold sm:text-base">{title}</h3>
-                  </div>
-                  <div className="grid gap-2 sm:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] sm:items-stretch">
-                    <div className="rounded-md border border-[#493A30] bg-[#171412] p-4">
-                      <p className="mono-label text-[#C99A72] sm:hidden">Client / Homeowner</p>
-                      <p className="text-sm leading-6 text-[#D0CDC6]">{clientCopy}</p>
+                  <div className="flex flex-wrap items-start justify-between gap-3">
+                    <div className="flex items-baseline gap-3">
+                      <span className="mono-label text-[#8F9B8C]">{number}</span>
+                      <h3 className="text-sm font-semibold sm:text-base">{title}</h3>
                     </div>
-                    <div className="flex items-center justify-center py-1 text-[#8F9B8C]" aria-label="connects to">
-                      <span className="sm:hidden" aria-hidden="true">↓</span>
+                    <span className="rounded-full border border-[#353432] bg-[#171717] px-2.5 py-1 text-[10px] text-[#C0BDB6]">
+                      {state}
+                    </span>
+                  </div>
+
+                  <div className="mt-4 grid gap-2 sm:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] sm:items-stretch">
+                    <div className="rounded-md border border-[#493A30] bg-[#171412] p-4">
+                      <p className="mono-label text-[#C99A72]">Client</p>
+                      <p className="mt-2 text-sm leading-6 text-[#D0CDC6]">{client}</p>
+                    </div>
+                    <div className="flex items-center justify-center py-1 text-[#8F9B8C]" aria-label={`Turn handoff: ${owner}`}>
+                      <span className="text-[10px] text-[#AAA79F] sm:hidden">{owner}</span>
                       <span className="hidden sm:inline" aria-hidden="true">↔</span>
                     </div>
                     <div className="rounded-md border border-[#374035] bg-[#121612] p-4">
-                      <p className="mono-label text-[#8F9B8C] sm:hidden">Vetted Professional</p>
-                      <p className="text-sm leading-6 text-[#D0CDC6]">{proCopy}</p>
+                      <p className="mono-label text-[#8F9B8C]">Vetted Professional</p>
+                      <p className="mt-2 text-sm leading-6 text-[#D0CDC6]">{pro}</p>
                     </div>
                   </div>
-                  {index < lifecycleStages.length - 1 && (
+
+                  {index === 2 && (
+                    <div className="mt-4 rounded-md border border-[#493A30] bg-[#171412] p-4">
+                      <p className="mono-label text-[#C99A72]">Proposal state transitions</p>
+                      <div className="mt-3 flex flex-wrap items-center gap-2 text-[10px]">
+                        <span className="rounded-full border border-[#65503A] px-2.5 py-1 text-[#D5AF7D]">Proposed</span>
+                        <span className="text-[#77736B]" aria-hidden="true">→</span>
+                        <span className="rounded-full border border-[#65503A] px-2.5 py-1 text-[#D5AF7D]">Countered</span>
+                        <span className="text-[#77736B]" aria-hidden="true">→</span>
+                        <span className="rounded-full border border-[#40513E] px-2.5 py-1 text-[#A6B99E]">Accepted</span>
+                        <span className="mx-1 text-[#555550]" aria-hidden="true">|</span>
+                        <span className="rounded-full border border-[#4A4540] px-2.5 py-1 text-[#AAA79F]">Expired</span>
+                      </div>
+                    </div>
+                  )}
+                  {index < transactionStages.length - 1 && (
                     <div className="pt-3 text-center text-[#555550]" aria-hidden="true">↓</div>
                   )}
                 </article>
@@ -150,7 +212,7 @@ export default function HogamiPage() {
         <section className="border-t border-[#353432] py-16 sm:py-24">
           <p className="mono-label">03. Key UX Decisions & Trade-offs</p>
           <h2 className="mt-4 max-w-3xl text-3xl font-semibold tracking-[-0.03em] sm:text-4xl">
-            Designing for speed, clarity, and zero hidden surprises.
+            Designing clarity across edge cases, counter-offers, and dual-role workflows.
           </h2>
           <div className="mt-8 grid gap-3 lg:grid-cols-3">
             {decisions.map(([title, copy], index) => (
@@ -166,10 +228,10 @@ export default function HogamiPage() {
         <section className="border-t border-[#353432] py-16 sm:py-24">
           <p className="mono-label">04. Visual Showcase & Responsive Execution</p>
           <h2 className="mt-4 max-w-3xl text-3xl font-semibold tracking-[-0.03em] sm:text-4xl">
-            Mobile-first booking ergonomics paired with clear desktop comparison.
+            One coherent experience across public discovery and mobile transactional workflows.
           </h2>
           <p className="case-copy mt-7">
-            Because homeowners often search for urgent repairs from their phone while professionals manage quotes on the go, every step of the redesign—from category scanning to the 4-step &quot;How it works&quot; onboarding and checkout—was crafted for single-thumb mobile clarity and seamless desktop continuity.
+            From initial service discovery on desktop to on-the-go quote negotiation and appointment confirmation on mobile, every screen was crafted to reduce cognitive load and reinforce trust at peak decision moments.
           </p>
           <figure className="mt-8 overflow-hidden rounded-xl border border-[#292929] bg-[#0B0B0B] p-3 sm:p-5">
             <div
@@ -179,7 +241,7 @@ export default function HogamiPage() {
               style={{ backgroundImage: `url("${coverImage}")` }}
             />
             <figcaption className="border-t border-[#292929] px-2 pt-4 text-xs leading-5 text-[#AAA79F] sm:px-3 sm:text-sm">
-              Hogami responsive web & mobile experience — service discovery, postal-code matching, and trusted booking flow.
+              Hogami responsive web & mobile experience — service discovery, local matching, and end-to-end booking flow.
             </figcaption>
           </figure>
         </section>
@@ -187,7 +249,7 @@ export default function HogamiPage() {
         <section className="border-t border-[#353432] py-16 sm:py-24">
           <p className="mono-label">05. Impact & Live Product</p>
           <p className="case-copy mt-7">
-            The redesigned Hogami experience unified brand positioning with a clear, high-trust transactional funnel—turning complex home-service negotiations into a guided, transparent digital flow for both homeowners and professionals across Spain.
+            By treating the chat as a structured transactional engine rather than a simple message box—and uniting it with a trust-first public web redesign—Hogami streamlined the path from initial homeowner need to confirmed, guaranteed booking across Spain.
           </p>
           <a
             href={liveProductUrl}
