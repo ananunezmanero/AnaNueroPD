@@ -16,7 +16,7 @@ type Project = {
 };
 
 const projects: Project[] = [
-  { title: "Telefónica", tag: "Telefónica · Global OTT & STB", href: "/work/telefonica", status: "NDA protected", summary: "Unifying Set-Top Box and OTT experiences across international markets—EPG architecture, stream concurrency, and SVOD/TVOD monetization.", visual: "tv", caption: "Global OTT · EPG · SVOD / TVOD" },
+  { title: "Telefónica", tag: "Telefónica · International OTT & STB", href: "/work/telefonica", status: "NDA protected", summary: "Unified multi-platform TV experience across Spain, Germany & Brazil—EPG, concurrency, monetization, and authentication.", visual: "tv", caption: "Global OTT · EPG · SVOD / TVOD" },
   { title: "Hogami", tag: "Leroy Merlin · Service Marketplace", href: "/work/hogami", externalHref: "https://hogami.leroymerlin.es/", status: "Live product", summary: "Two-sided home services marketplace reducing booking friction between homeowners and vetted professionals.", visual: "home", caption: "Homeowners ↔ Professionals · Marketplace" },
   { title: "Mediaset", tag: "Mediaset · Spain × Italy OTT", href: "/work/mediaset", status: "NDA protected", summary: "Cross-border product convergence migrating Mitele into Infinity+ across Spain and Italy.", visual: "stream", caption: "Spain × Italy · Platform migration" },
   { title: "Evolver", tag: "Evolver · B2B Editorial SaaS", href: "/work/evolver", status: "Shipped · B2B", summary: "B2B editorial publishing platform streamlining high-density workflows for power users.", visual: "editorial", caption: "Editorial · Workflow platform" },
