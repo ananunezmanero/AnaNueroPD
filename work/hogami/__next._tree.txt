@@ -1,5 +1,5 @@
-:HL["/AnaNueroPD/_next/static/chunks/354ek15czf9lz.css","style"]
+:HL["/AnaNueroPD/_next/static/chunks/1mbe60vbh3if6.css","style"]
 3:[["children",{"s":"__PAGE__","h":160}]]
 2:[["children",{"s":"hogami","h":96,"c":"$Q3"}]]
 1:[["children",{"s":"work","h":96,"c":"$Q2"}]]
-0:{"b":"3ckTiq4kyRtuaF5ym-GEZ","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"r606VQ_Ho6X_mt0VnshH7","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
