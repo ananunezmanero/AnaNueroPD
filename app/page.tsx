@@ -50,7 +50,7 @@ export default function Home() {
             <div className="phone-screen">
               <span className="phone-island" />
               <Image
-                src="/images/sobremi.gif"
+                src={`${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/images/sobremi.gif`}
                 alt="Ana Núñez — personal moments"
                 fill
                 unoptimized
