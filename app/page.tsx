@@ -33,10 +33,12 @@ const advantages = [
 ];
 
 function ProjectArtwork({ visual, caption, schematic, image }: { visual: string; caption: string; schematic?: "commerce" | "devices"; image?: string }) {
+  const imageSrc = image ? `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}${image}` : undefined;
+
   return (
     <div className={`project-visual project-visual--${visual}`} aria-hidden="true">
-      {image ? (
-        <Image src={image} alt="" fill sizes="(max-width: 760px) 100vw, 50vw" className="object-cover" />
+      {imageSrc ? (
+        <Image src={imageSrc} alt="" fill sizes="(max-width: 760px) 100vw, 50vw" className="object-cover" unoptimized />
       ) : (
         <div className="visual-card">
           <div className="visual-card-top"><span>AN / Product design</span><span>2026</span></div>
