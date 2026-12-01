@@ -1,3 +1,3 @@
-:HL["/AnaNueroPD/_next/static/chunks/1ral40-ob0mdg.css","style"]
+:HL["/AnaNueroPD/_next/static/chunks/3lso1idz2e4ka.css","style"]
 1:[["children",{"s":"__PAGE__","h":160}]]
-0:{"b":"Ms70nEMobxwEErLdqZI_X","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"dcgMoGS6mvzemLHx4OoGv","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
