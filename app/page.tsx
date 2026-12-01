@@ -7,6 +7,7 @@ type Project = {
   href: string;
   externalHref?: string;
   liveUrl?: string;
+  image?: string;
   status: string;
   summary: string;
   visual: string;
@@ -16,7 +17,7 @@ type Project = {
 };
 
 const projects: Project[] = [
-  { title: "Telefónica", tag: "Telefónica · International OTT & STB", href: "/work/telefonica", status: "NDA protected", summary: "Unified multi-platform TV experience across Spain, Germany & Brazil—EPG, concurrency, monetization, and authentication.", visual: "tv", caption: "Global OTT · EPG · SVOD / TVOD" },
+  { title: "Telefónica", tag: "Telefónica · International OTT & STB", href: "/work/telefonica", status: "NDA protected", summary: "Unified multi-device TV experience across international deployments—EPG, concurrency, monetization, and authentication.", visual: "tv", caption: "Global OTT · EPG · SVOD / TVOD", image: "/images/telefonica.jpg" },
   { title: "Hogami", tag: "Leroy Merlin · Service Marketplace", href: "/work/hogami", externalHref: "https://hogami.leroymerlin.es/", status: "Live product", summary: "Two-sided home services marketplace reducing booking friction between homeowners and vetted professionals.", visual: "home", caption: "Homeowners ↔ Professionals · Marketplace" },
   { title: "Mediaset", tag: "Mediaset · Spain × Italy OTT", href: "/work/mediaset", status: "NDA protected", summary: "Cross-border product convergence migrating Mitele into Infinity+ across Spain and Italy.", visual: "stream", caption: "Spain × Italy · Platform migration" },
   { title: "Evolver", tag: "Evolver · B2B Editorial SaaS", href: "/work/evolver", status: "Shipped · B2B", summary: "B2B editorial publishing platform streamlining high-density workflows for power users.", visual: "editorial", caption: "Editorial · Workflow platform" },
@@ -31,38 +32,42 @@ const advantages = [
   ["04", "Evidence-backed product alignment", "Source-traceable research and documentation workflows that cut onboarding time, preserve team context, and ground every design decision in verified user insights."],
 ];
 
-function ProjectArtwork({ visual, caption, schematic }: { visual: string; caption: string; schematic?: "commerce" | "devices" }) {
+function ProjectArtwork({ visual, caption, schematic, image }: { visual: string; caption: string; schematic?: "commerce" | "devices"; image?: string }) {
   return (
     <div className={`project-visual project-visual--${visual}`} aria-hidden="true">
-      <div className="visual-card">
-        <div className="visual-card-top"><span>AN / Product design</span><span>2026</span></div>
-        {schematic === "commerce" ? (
-          <div className="mt-4 grid grid-cols-2 gap-2">
-            <div className="border border-white/20 p-2 text-[8px] uppercase tracking-[.08em] text-white/75">
-              <span className="text-white/45">B2B · Wholesale</span>
-              <p className="mt-2">Catalog → Quote → Order</p>
+      {image ? (
+        <Image src={image} alt="" fill sizes="(max-width: 760px) 100vw, 50vw" className="object-cover" />
+      ) : (
+        <div className="visual-card">
+          <div className="visual-card-top"><span>AN / Product design</span><span>2026</span></div>
+          {schematic === "commerce" ? (
+            <div className="mt-4 grid grid-cols-2 gap-2">
+              <div className="border border-white/20 p-2 text-[8px] uppercase tracking-[.08em] text-white/75">
+                <span className="text-white/45">B2B · Wholesale</span>
+                <p className="mt-2">Catalog → Quote → Order</p>
+              </div>
+              <div className="border border-white/20 p-2 text-[8px] uppercase tracking-[.08em] text-white/75">
+                <span className="text-white/45">D2C · Retail</span>
+                <p className="mt-2">Browse → Cart → Pay</p>
+              </div>
             </div>
-            <div className="border border-white/20 p-2 text-[8px] uppercase tracking-[.08em] text-white/75">
-              <span className="text-white/45">D2C · Retail</span>
-              <p className="mt-2">Browse → Cart → Pay</p>
+          ) : schematic === "devices" ? (
+            <div className="mt-4">
+              <div className="flex justify-between gap-1 text-[8px] uppercase tracking-[.08em] text-white/75">
+                <span className="border border-white/20 px-2 py-1">Smart TV</span>
+                <span className="border border-white/20 px-2 py-1">Web</span>
+                <span className="border border-white/20 px-2 py-1">Mobile</span>
+              </div>
+              <div className="mt-2 border border-white/20 p-2 text-[8px] uppercase tracking-[.08em] text-white/75">
+                Live TV · Catch-up · VOD
+              </div>
             </div>
-          </div>
-        ) : schematic === "devices" ? (
-          <div className="mt-4">
-            <div className="flex justify-between gap-1 text-[8px] uppercase tracking-[.08em] text-white/75">
-              <span className="border border-white/20 px-2 py-1">Smart TV</span>
-              <span className="border border-white/20 px-2 py-1">Web</span>
-              <span className="border border-white/20 px-2 py-1">Mobile</span>
-            </div>
-            <div className="mt-2 border border-white/20 p-2 text-[8px] uppercase tracking-[.08em] text-white/75">
-              Live TV · Catch-up · VOD
-            </div>
-          </div>
-        ) : (
-          <div className="visual-card-lines"><span /><span /></div>
-        )}
-      </div>
-      <div className="visual-caption"><span>{caption}</span><span>Visual placeholder</span></div>
+          ) : (
+            <div className="visual-card-lines"><span /><span /></div>
+          )}
+        </div>
+      )}
+      <div className="visual-caption"><span>{caption}</span><span>{image ? "Telefónica · OTT & STB" : "Visual placeholder"}</span></div>
     </div>
   );
 }
@@ -122,7 +127,7 @@ export default function Home() {
             {projects.map((project) => {
               const content = (
                 <>
-                  <ProjectArtwork visual={project.visual} caption={project.caption} schematic={project.schematic} />
+                  <ProjectArtwork visual={project.visual} caption={project.caption} schematic={project.schematic} image={project.image} />
                   <div className="project-meta">
                     <div>
                       <p>{project.tag}</p>

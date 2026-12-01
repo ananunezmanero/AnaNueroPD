@@ -1,5 +1,36 @@
 import CaseStudyLayout from "@/components/CaseStudyLayout";
 
+const diagnosisPillars = [
+  ["Structural Root Causes", "Auditing historical usability feedback across international apps revealed that the main friction wasn't cosmetic—it stemmed from data latency and fragmented states across views."],
+  ["Cross-Market Constraints", "Consolidated global UX standards, strict accessibility mandates (WCAG 2.2 AA / EAA), and diverse remote-control hardware into a single component state machine."],
+  ["Competitive Benchmarking", "Evaluated leading global streaming platforms across six heuristic dimensions (Orientation, Scanning, Time Control, Action, Filtering, and Feedback) to define mobile and TV best practices."],
+] as const;
+
+const architectureLayers = [
+  ["01", "Layer 01 · Data Foundation", "Canonical channel lineup, multi-day forward & reverse catch-up timelines, resilient zero-trap fallback states."],
+  ["02", "Layer 02 · Core Experience", 'Anchored "Now" timeline, proportional live cells, expanded focus state (no intermediate screens), 1-gesture subset filtering.'],
+  ["03", "Layer 03 · Multi-Platform System", "Instant zapping feel, high-framerate virtualized grid, WCAG 2.2 AA & audio-description support across form factors."],
+] as const;
+
+const prototypeVariants = [
+  ["Variant A · Top PIP + Transient Toast", "Validated strong focus orientation, but top-right preview competed visually with the upper grid and transient remote-shortcut hints went unnoticed."],
+  ["Variant B · Bottom PIP + Fixed Header Filter (Selected Pattern)", 'Muted bottom preview preserved "audio anchoring" to the live broadcast without stealing grid attention, while a persistent header filter entry proved clearest—replacing complex filter modals users rejected.'],
+  ["Variant C · Side PIP + Bottom Tooltip", "Users praised the natural horizontal reading flow of the right-hand preview, but it sacrificed future timeline visibility—critical for checking upcoming overlaps."],
+] as const;
+
+const tradeoffs = [
+  ["Zero Intermediate Screens", "Expanded focus cells provide title, live progress, and metadata at first glance—enabling direct playback without detours."],
+  ["Spoiler-Safe Sports Logic", 'Routine live shows launch directly into live broadcast, while live sports require spoiler-aware entry options ("watch from start").'],
+  ["Retiring Redundant Views", 'Usability testing confirmed a separate "Now/Next" view was redundant once the main grid anchored clearly on "Now" with live progress bars.'],
+] as const;
+
+const roadmapFeatures = [
+  ["Multi-Platform EPG & Continuous Timeline", "Unifying Grid, Mini-guide & Reverse EPG across TV, Web & Mobile"],
+  ["Concurrency & Household Rules", "Session limits, device conflict resolution & non-blocking playback recovery"],
+  ["Monetization & Upsell", "SVOD subscription journeys & TVOD rental flows with consistent parental PIN enforcement"],
+  ["Cross-Device Auth & System Feedback", "Frictionless TV pairing/login flows and explicit playback/network states"],
+] as const;
+
 export default function TelefonicaPage() {
   return (
     <CaseStudyLayout
@@ -7,72 +38,91 @@ export default function TelefonicaPage() {
       company="TELEFÓNICA · INTERNATIONAL OTT & STB"
       status="NDA Protected · International Product"
       role="Senior Product Designer (Service Design Team)"
-      scope="Multi-platform EPG, Concurrency, Monetization & Auth"
+      scope="Multi-Platform EPG Redesign, Concurrency, Monetization & Auth"
       platforms="Set-Top Box · Smart TV · Web · Mobile"
-      impact="Unified product experience across Spain, Germany & Brazil"
+      impact="Unified multi-device TV experience across international deployments"
       nextTitle="Mediaset"
       nextHref="/work/mediaset"
     >
       <section className="py-16 sm:py-24">
-        <p className="mono-label">01. Context & constraints</p>
-        <h2 className="mt-4 max-w-3xl text-3xl font-semibold tracking-[-0.03em] sm:text-4xl">One global TV product, multiple markets and devices.</h2>
-        <p className="case-copy mt-7">As part of the Service Design team, I design end-to-end roadmap features for an international Set-Top Box and OTT platform (Movistar Plus+ in Spain, alongside deployments in Germany, Brazil, and other markets). Working from product epics and Jira feature specs, the core challenge is creating a single, coherent multi-platform solution that works seamlessly across 10-foot TV interfaces, web, and mobile—while adapting to local market constraints without fragmenting the product.</p>
-      </section>
-
-      <section className="border-t border-[#E5E5E5] py-16 sm:py-24">
-        <p className="mono-label">02. Reframing the problem</p>
-        <h2 className="mt-4 max-w-3xl text-3xl font-semibold tracking-[-0.03em] sm:text-4xl">End-to-end feature ownership across radically different inputs.</h2>
-        <p className="case-copy mt-7">Designing a unified international platform meant translating product requirements into reusable interaction rules that hold up across remote-control (D-pad) navigation and touch/web screens. Across the roadmap, I led the multi-platform design for core user journeys:</p>
-        <ul className="case-copy mt-5 list-disc space-y-3 pl-6">
-          <li>Multi-Platform EPG Redesign (Flagship): End-to-end discovery, research, and redesign of the Electronic Program Guide across STB, Smart TV, Web, and Mobile.</li>
-          <li>Concurrency & Home Zone: Session limits, device conflict resolution, and household network rules.</li>
-          <li>Monetization Journeys: Upsell triggers, SVOD subscription flows, and TVOD content rental.</li>
-          <li>Authentication & System Feedbacks: Cross-device login/pairing flows and real-time playback/system messaging.</li>
-        </ul>
-      </section>
-
-      <section className="border-t border-[#E5E5E5] py-16 sm:py-24">
-        <p className="mono-label">03. Key decisions & trade-offs</p>
-        <div className="mt-8 grid gap-px border border-[#E5E5E5] bg-[#E5E5E5] lg:grid-cols-3">
-          {[
-            ["EVIDENCE / CONTEXT", "The EPG is the heart of the TV experience, yet dense schedules easily overwhelm 10-foot remote navigation. We needed to validate how users orient themselves before committing engineering effort."],
-            ["TRADE-OFF", "Static Figma screens couldn't replicate real D-pad focus speed, temporal scanning, or spatial orientation on a living-room screen."],
-            ["DECISION / OUTCOME", "Using AI-assisted prototyping, we built 3 functional TV EPG prototypes and tested them in user interviews—validating focus stability and preview hierarchy before final handoff."],
-          ].map(([title, copy]) => (
-            <div key={title} className="bg-[#FAFAFA] p-6 sm:p-8">
-              <p className="mono-label">{title}</p>
-              <p className="mt-5 text-sm leading-6 text-[#555555]">{copy}</p>
-            </div>
+        <p className="mono-label">01. Context & Diagnosis</p>
+        <h2 className="mt-4 max-w-3xl text-3xl font-semibold tracking-[-0.03em] sm:text-4xl">The EPG isn’t explored. It’s read and decided.</h2>
+        <p className="case-copy mt-7">As part of the Service Design team for a global Set-Top Box and OTT platform operating across multiple international markets, I led the multi-platform redesign of the Electronic Program Guide (EPG) alongside core product journeys (concurrency limits, SVOD/TVOD monetization, authentication, and system feedback).</p>
+        <div className="mt-8 grid gap-3 lg:grid-cols-3">
+          {diagnosisPillars.map(([title, copy]) => (
+            <article key={title} className="rounded-xl border border-[#292929] bg-[#0B0B0B] p-6 text-[#F4F1EA]">
+              <p className="mono-label text-[#AAA79F]">{title}</p>
+              <p className="mt-5 text-sm leading-6 text-[#D0CDC6]">{copy}</p>
+            </article>
           ))}
         </div>
       </section>
 
       <section className="border-t border-[#E5E5E5] py-16 sm:py-24">
-        <p className="mono-label">04. System, craft & edge cases</p>
-        <h2 className="mt-4 max-w-3xl text-3xl font-semibold tracking-[-0.03em] sm:text-4xl">AI-accelerated prototyping, accessibility & component documentation.</h2>
-        <p className="case-copy mt-7">Within our product workflow, I leverage AI tools directly in my design process to move faster from product specs to validated solutions:</p>
-        <div className="mt-8 overflow-hidden rounded-xl border border-[#E5E5E5] bg-white">
-          <div className="grid gap-3 p-6 sm:grid-cols-4 sm:items-center">
-            {[
-              "Product Specs (Jira / Epics)",
-              "Multi-Platform AI Prototyping (User Testing)",
-              "AI Accessibility Verification (WCAG & Screen Readers)",
-              "Component Documentation & Handoff",
-            ].map((label, index) => (
-              <div key={label} className="flex items-center gap-3">
-                <div className="flex h-20 flex-1 items-center justify-center rounded-lg border border-[#E5E5E5] bg-[#FAFAFA] px-2 text-center text-xs font-semibold">{label}</div>
-                {index < 3 && <span className="hidden text-[#767676] sm:block">→</span>}
+        <p className="mono-label">02. Architectural Reframing</p>
+        <h2 className="mt-4 max-w-3xl text-3xl font-semibold tracking-[-0.03em] sm:text-4xl">A single component across six screen contexts—built in three layers.</h2>
+        <p className="case-copy mt-7">Instead of treating Grid, Now/Next, Mini-guide, and Zapping as separate screens—or designing disconnected device layouts—we unified them as states of a single component governed by explicit adaptation rules across TV (10-foot D-pad), Web (pointer hover), and Mobile (continuous past-to-future touch timeline).</p>
+        <div className="mt-8 overflow-hidden rounded-xl border border-[#292929] bg-[#0B0B0B] p-5 text-[#F4F1EA] sm:p-8">
+          <div className="grid gap-3">
+            {architectureLayers.map(([number, title, copy], index) => (
+              <div key={number}>
+                <article className="grid gap-3 rounded-lg border border-[#333333] bg-[#151515] p-5 sm:grid-cols-[220px_1fr] sm:items-center">
+                  <div>
+                    <p className="mono-label text-[#8F9B8C]">{number} / SYSTEM LAYER</p>
+                    <h3 className="mt-2 text-sm font-semibold">{title}</h3>
+                  </div>
+                  <p className="text-sm leading-6 text-[#C0BDB6]">{copy}</p>
+                </article>
+                {index < architectureLayers.length - 1 && <div className="py-1 text-center text-[#8F9B8C]" aria-hidden="true">↓</div>}
               </div>
             ))}
           </div>
         </div>
-        <p className="case-copy mt-7">This approach allowed us to test multiple interactive EPG concepts with real users across platforms, run automated accessibility checks early, and generate clear component documentation whenever new patterns were introduced to the system.</p>
       </section>
 
       <section className="border-t border-[#E5E5E5] py-16 sm:py-24">
-        <p className="mono-label">05. Impact & retrospective</p>
-        <p className="case-copy mt-7">Delivering a unified multi-platform experience across international markets requires balancing global consistency with local realities. By pairing structured user research with rapid AI prototyping and rigorous accessibility checks, we de-risked major roadmap initiatives—like the cross-platform EPG redesign—before development. Confidential flows and prototypes are available in a private interview walkthrough.</p>
-        <a href="mailto:hello@ananunez.design?subject=Private Telef%C3%B3nica portfolio walkthrough" className="mt-8 flex min-h-14 items-center justify-between rounded-xl bg-[#111111] px-5 text-sm text-white sm:px-7">Request a private interview walkthrough ↗</a>
+        <p className="mono-label">03. AI-Accelerated Prototyping & Lab Validation</p>
+        <h2 className="mt-4 max-w-3xl text-3xl font-semibold tracking-[-0.03em] sm:text-4xl">Validating 3 interactive EPG prototypes in user interviews before handoff.</h2>
+        <p className="case-copy mt-7">Static design frames cannot replicate 10-foot D-pad focus speed, temporal scanning, or background audio continuity. Using AI-assisted prototyping workflows, we built 3 functional TV prototypes and tested them in moderated user sessions to resolve key layout trade-offs:</p>
+        <div className="mt-8 grid gap-3 lg:grid-cols-3">
+          {prototypeVariants.map(([title, copy], index) => (
+            <article key={title} className={`rounded-xl border p-6 text-[#F4F1EA] ${index === 1 ? "border-[#73806E] bg-[#121812]" : "border-[#292929] bg-[#0B0B0B]"}`}>
+              <p className="mono-label text-[#AAA79F]">PROTOTYPE 0{index + 1}</p>
+              <h3 className="mt-5 text-base font-semibold leading-6">{title}</h3>
+              <p className="mt-4 text-sm leading-6 text-[#C0BDB6]">{copy}</p>
+            </article>
+          ))}
+        </div>
+        <h3 className="mt-12 text-xl font-semibold tracking-[-0.03em]">Three key UX trade-offs resolved</h3>
+        <div className="mt-5 grid gap-3 lg:grid-cols-3">
+          {tradeoffs.map(([title, copy]) => (
+            <article key={title} className="rounded-xl border border-[#E5E5E5] p-6">
+              <p className="mono-label">{title}</p>
+              <p className="mt-4 text-sm leading-6 text-[#555555]">{copy}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section className="border-t border-[#E5E5E5] py-16 sm:py-24">
+        <p className="mono-label">04. End-to-End Roadmap Scope & AI Workflow</p>
+        <h2 className="mt-4 max-w-3xl text-3xl font-semibold tracking-[-0.03em] sm:text-4xl">Multi-platform feature ownership & AI-supported craft.</h2>
+        <div className="mt-8 grid gap-3 sm:grid-cols-2">
+          {roadmapFeatures.map(([title, copy], index) => (
+            <article key={title} className="rounded-xl border border-[#E5E5E5] p-6">
+              <p className="mono-label">0{index + 1} / ROADMAP FEATURE</p>
+              <h3 className="mt-4 text-lg font-semibold">{title}</h3>
+              <p className="mt-3 text-sm leading-6 text-[#555555]">{copy}</p>
+            </article>
+          ))}
+        </div>
+        <p className="case-copy mt-7">Throughout delivery, AI tools accelerated multi-platform interactive prototyping, early WCAG 2.2 AA / screen-reader accessibility checks, and automated documentation of new design-system components.</p>
+      </section>
+
+      <section className="border-t border-[#E5E5E5] py-16 sm:py-24">
+        <p className="mono-label">05. Impact & Retrospective</p>
+        <p className="case-copy mt-7">By grounding the redesign in cross-market heuristic analysis, architectural simplification, and iterative user testing with interactive prototypes, we shifted the product from cosmetic grid tweaks to a resilient, accessible multi-platform system—reducing navigation friction and de-risking engineering delivery. Anonymized flows and interactive prototypes can be discussed in a private interview walkthrough.</p>
+        <a href="mailto:hello@ananunez.design?subject=Private%20interview%20walkthrough" className="mt-8 flex min-h-14 items-center justify-between rounded-xl bg-[#111111] px-5 text-sm text-white sm:px-7">Request a private interview walkthrough ↗</a>
       </section>
     </CaseStudyLayout>
   );
