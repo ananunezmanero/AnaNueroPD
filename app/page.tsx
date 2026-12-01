@@ -12,13 +12,14 @@ type Project = {
   summary: string;
   visual: string;
   caption: string;
+  imageCaption?: string;
   schematic?: "commerce" | "devices";
   external?: boolean;
 };
 
 const projects: Project[] = [
-  { title: "Telefónica", tag: "Telefónica · International OTT & STB", href: "/work/telefonica", status: "NDA protected", summary: "Unified multi-device TV experience across international deployments—EPG, concurrency, monetization, and authentication.", visual: "tv", caption: "Global OTT · EPG · SVOD / TVOD", image: "/images/telefonica.jpg" },
-  { title: "Hogami", tag: "Leroy Merlin · Service Marketplace", href: "/work/hogami", externalHref: "https://hogami.leroymerlin.es/", status: "Live product", summary: "Two-sided home services marketplace reducing booking friction between homeowners and vetted professionals.", visual: "home", caption: "Homeowners ↔ Professionals · Marketplace", image: "/images/hogami.jpg" },
+  { title: "Telefónica", tag: "Telefónica · International OTT & STB", href: "/work/telefonica", status: "NDA protected", summary: "Unified multi-device TV experience across international deployments—EPG, concurrency, monetization, and authentication.", visual: "tv", caption: "Global OTT · EPG · SVOD / TVOD", image: "/images/telefonica.jpg", imageCaption: "Telefónica · OTT & STB" },
+  { title: "Hogami", tag: "Leroy Merlin · Service Marketplace", href: "/work/hogami", externalHref: "https://hogami.leroymerlin.es/", status: "Live product", summary: "Two-sided home services marketplace reducing booking friction between homeowners and vetted professionals.", visual: "home", caption: "Homeowners ↔ Professionals · Marketplace", image: "/images/hogami.jpg", imageCaption: "Leroy Merlin · Service Marketplace" },
   { title: "Mediaset", tag: "Mediaset · Spain × Italy OTT", href: "/work/mediaset", status: "NDA protected", summary: "Cross-border product convergence migrating Mitele into Infinity+ across Spain and Italy.", visual: "stream", caption: "Spain × Italy · Platform migration" },
   { title: "Evolver", tag: "Evolver · B2B Editorial SaaS", href: "/work/evolver", status: "Shipped · B2B", summary: "B2B editorial publishing platform streamlining high-density workflows for power users.", visual: "editorial", caption: "Editorial · Workflow platform" },
   { title: "Sorbos", tag: "Sorbos · Global B2B & D2C E-Commerce", href: "/work/sorbos", liveUrl: "https://wearesorbos.com/", status: "Live product", summary: "International e-commerce experience uniting custom B2B wholesale funnels and direct-to-consumer retail.", visual: "home", caption: "B2B Wholesale ↔ D2C Retail · Dual funnel", schematic: "commerce" },
@@ -32,7 +33,7 @@ const advantages = [
   ["04", "Evidence-backed product alignment", "Source-traceable research and documentation workflows that cut onboarding time, preserve team context, and ground every design decision in verified user insights."],
 ];
 
-function ProjectArtwork({ visual, caption, schematic, image }: { visual: string; caption: string; schematic?: "commerce" | "devices"; image?: string }) {
+function ProjectArtwork({ visual, caption, schematic, image, imageCaption }: { visual: string; caption: string; schematic?: "commerce" | "devices"; image?: string; imageCaption?: string }) {
   const imageSrc = image ? `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}${image}` : undefined;
 
   return (
@@ -72,7 +73,7 @@ function ProjectArtwork({ visual, caption, schematic, image }: { visual: string;
           )}
         </div>
       )}
-      <div className="visual-caption"><span>{caption}</span><span>{image ? "Telefónica · OTT & STB" : "Visual placeholder"}</span></div>
+      <div className="visual-caption"><span>{caption}</span><span>{imageCaption ?? "Visual placeholder"}</span></div>
     </div>
   );
 }
@@ -132,7 +133,7 @@ export default function Home() {
             {projects.map((project) => {
               const content = (
                 <>
-                  <ProjectArtwork visual={project.visual} caption={project.caption} schematic={project.schematic} image={project.image} />
+                  <ProjectArtwork visual={project.visual} caption={project.caption} schematic={project.schematic} image={project.image} imageCaption={project.imageCaption} />
                   <div className="project-meta">
                     <div>
                       <p>{project.tag}</p>
