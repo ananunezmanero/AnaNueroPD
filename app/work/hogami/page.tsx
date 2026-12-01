@@ -3,15 +3,15 @@ import Link from "next/link";
 const systemChallenges = [
   [
     "Preventing Off-Platform Leakage",
-    "If in-chat negotiation feels slower or more rigid than WhatsApp, users exchange phone numbers and bypass the platform—losing payment protection and Leroy Merlin’s guarantee.",
+    "If in-chat negotiation feels slower or more rigid than WhatsApp, users exchange phone numbers and bypass the platform—losing payment protection, attribution, and Leroy Merlin’s guarantee.",
   ],
   [
     "Asynchronous Dual-Role Ergonomics",
-    "A homeowner browses from home seeking reassurance, while a professional replies between job sites on mobile. The interface had to support fast, low-friction actions for two radically different contexts.",
+    "A homeowner browses from home seeking reassurance, while a professional replies between job sites on mobile. The interface had to support fast, low-friction actions for two radically different physical contexts.",
   ],
   [
     "Managing Multi-State Negotiations",
-    "A single conversation can contain multiple rounds of date proposals, custom quotes, counter-offers, and scope edits. Without clear state visibility, users lose track of who needs to act next.",
+    "A single thread can involve multiple rounds of date proposals, custom quotes, counter-offers, and scope edits. Without explicit state visibility, negotiations stall and drop off before checkout.",
   ],
 ] as const;
 
@@ -20,14 +20,14 @@ const transactionStages = [
     number: "01",
     title: "Job Brief & Geo-Match",
     client: "Client submits scope + photos + postal code",
-    pro: "Matching professionals receive a qualified request",
+    pro: "Professionals receive a qualified request for a local service",
     state: "Request Sent",
     owner: "Client → Pro",
   },
   {
     number: "02",
     title: "Conversational Scoping",
-    client: "Clarifies needs and shares additional context",
+    client: "Shares clarifications and media in the conversation",
     pro: "Asks follow-up questions and reviews attachments",
     state: "Active Negotiation",
     owner: "Client ↔ Pro",
@@ -35,24 +35,24 @@ const transactionStages = [
   {
     number: "03",
     title: "Interactive Quote & Slot Cards",
-    client: "Reviews proposal; can Accept or Counter",
-    pro: "Proposes price + visit window; can revise terms",
-    state: "Proposal Lifecycle",
+    client: "Proposes or reviews price + visit window; can Accept or Counter",
+    pro: "Proposes or reviews price + visit window; can Accept or Counter",
+    state: "Proposed · Countered · Accepted · Expired",
     owner: "Client ↔ Pro",
   },
   {
     number: "04",
     title: "Locked Agreement & Checkout",
-    client: "Confirms the booking summary and pays online",
+    client: "Accepted proposal becomes a booking summary; completes protected payment",
     pro: "Receives the agreed scope, price, and appointment",
-    state: "Pending Escrow Payment",
+    state: "Pending Protected Payment",
     owner: "Client → Pro",
   },
   {
     number: "05",
     title: "Service Execution & Guarantee",
-    client: "Confirms completion and leaves a verified review",
-    pro: "Completes the visit and receives protected payout",
+    client: "Confirms the completed visit and leaves a verified review",
+    pro: "Completes the service under the Leroy Merlin guarantee",
     state: "Completed",
     owner: "Client ↔ Pro",
   },
@@ -74,7 +74,6 @@ const decisions = [
 ] as const;
 
 const liveProductUrl = "https://hogami.leroymerlin.es/";
-const coverImage = `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/images/hogami-cover.jpg`;
 
 export default function HogamiPage() {
   return (
@@ -107,7 +106,7 @@ export default function HogamiPage() {
             ["Role", "Senior Product Designer"],
             ["Ownership & Scope", "End-to-End Marketplace UX, Conversational Negotiation & State Architecture"],
             ["Platforms", "Responsive Web (Client & Pro Dual-Role Experience)"],
-            ["Core Impact", "Unified discovery, in-chat quote/appointment negotiation & protected checkout"],
+            ["Core Impact", "Reduced off-platform leakage & streamlined quote-to-booking conversion"],
           ].map(([label, value], index) => (
             <div
               key={label}
@@ -122,12 +121,12 @@ export default function HogamiPage() {
 
       <div className="mx-auto max-w-[1120px] px-5 sm:px-8 lg:px-12">
         <section className="py-16 sm:py-24">
-          <p className="mono-label">01. Context & Core Product Challenge</p>
+          <p className="mono-label">01. Context & Business Challenge</p>
           <h2 className="mt-4 max-w-3xl text-3xl font-semibold tracking-[-0.03em] sm:text-4xl">
             The hardest part isn’t finding a professional—it’s negotiating price and time without breaking trust.
           </h2>
           <p className="case-copy mt-7">
-            Hogami is Leroy Merlin’s two-sided marketplace connecting homeowners with vetted local professionals. Unlike retail e-commerce with fixed SKUs, home services are inherently ambiguous: every job requires scoping, back-and-forth clarification, price negotiation, and mutual calendar alignment. Redesigning Hogami meant solving both the public acquisition experience and the complex transactional core where clients and professionals negotiate.
+            Hogami is Leroy Merlin’s two-sided marketplace connecting homeowners with vetted local professionals. Unlike retail e-commerce with fixed SKUs, home services are inherently ambiguous: every job requires scoping, back-and-forth clarification, custom price negotiation, and mutual calendar alignment. Redesigning Hogami meant solving both the public acquisition funnel and the high-stakes transactional core where clients and professionals negotiate.
           </p>
           <div className="mt-8 grid gap-3 lg:grid-cols-3">
             {systemChallenges.map(([title, copy]) => (
@@ -145,7 +144,7 @@ export default function HogamiPage() {
             Turning free-text chat into a structured transactional state machine.
           </h2>
           <p className="case-copy mt-7">
-            Instead of treating messaging and booking as separate flows, we embedded structured, interactive action cards directly inside the conversation thread—allowing both parties to propose, counter, and lock agreements without leaving the chat context:
+            Instead of separating messaging from booking, we embedded interactive, state-aware proposal cards directly inside the conversation stream—allowing both roles to propose, counter, and lock agreements without leaving the chat context:
           </p>
 
           <div className="mt-8 overflow-hidden rounded-xl border border-[#292929] bg-[#0B0B0B] p-4 sm:p-6">
@@ -226,30 +225,12 @@ export default function HogamiPage() {
         </section>
 
         <section className="border-t border-[#353432] py-16 sm:py-24">
-          <p className="mono-label">04. Visual Showcase & Responsive Execution</p>
+          <p className="mono-label">04. Impact & Live Product</p>
           <h2 className="mt-4 max-w-3xl text-3xl font-semibold tracking-[-0.03em] sm:text-4xl">
-            One coherent experience across public discovery and mobile transactional workflows.
+            A unified transactional flow from local search to guaranteed booking.
           </h2>
           <p className="case-copy mt-7">
-            From initial service discovery on desktop to on-the-go quote negotiation and appointment confirmation on mobile, every screen was crafted to reduce cognitive load and reinforce trust at peak decision moments.
-          </p>
-          <figure className="mt-8 overflow-hidden rounded-xl border border-[#292929] bg-[#0B0B0B] p-3 sm:p-5">
-            <div
-              role="img"
-              aria-label="Hogami responsive web and mobile experience"
-              className="aspect-[4/3] bg-cover bg-center sm:aspect-[16/9]"
-              style={{ backgroundImage: `url("${coverImage}")` }}
-            />
-            <figcaption className="border-t border-[#292929] px-2 pt-4 text-xs leading-5 text-[#AAA79F] sm:px-3 sm:text-sm">
-              Hogami responsive web & mobile experience — service discovery, local matching, and end-to-end booking flow.
-            </figcaption>
-          </figure>
-        </section>
-
-        <section className="border-t border-[#353432] py-16 sm:py-24">
-          <p className="mono-label">05. Impact & Live Product</p>
-          <p className="case-copy mt-7">
-            By treating the chat as a structured transactional engine rather than a simple message box—and uniting it with a trust-first public web redesign—Hogami streamlined the path from initial homeowner need to confirmed, guaranteed booking across Spain.
+            By treating the chat as a structured state machine rather than a passive message box—and uniting it with a trust-first public acquisition experience—Hogami reduced negotiation friction, protected platform transactions, and created a clear path from homeowner need to confirmed booking across Spain.
           </p>
           <a
             href={liveProductUrl}
