@@ -38,7 +38,10 @@ function ProjectArtwork({ visual, caption, schematic, image }: { visual: string;
   return (
     <div className={`project-visual project-visual--${visual}`} aria-hidden="true">
       {imageSrc ? (
-        <Image src={imageSrc} alt="" fill sizes="(max-width: 760px) 100vw, 50vw" className="object-cover" unoptimized />
+        <div
+          className="absolute inset-0 bg-cover bg-center"
+          style={{ backgroundImage: `url("${imageSrc}")` }}
+        />
       ) : (
         <div className="visual-card">
           <div className="visual-card-top"><span>AN / Product design</span><span>2026</span></div>
