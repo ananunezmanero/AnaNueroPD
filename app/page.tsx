@@ -1,26 +1,65 @@
 import Link from "next/link";
 import Image from "next/image";
 
-const projects = [
-  { title: "Telefónica", type: "OTT · 10-foot UI", href: "/work/telefonica", status: "NDA protected", company: "Telefónica", visual: "tv", caption: "Global OTT · Product systems" },
-  { title: "Mediaset", type: "Cross-border migration", href: "/work/mediaset", status: "NDA protected", company: "Mediaset", visual: "stream", caption: "Spain × Italy · Platform migration" },
-  { title: "Hogami", type: "Marketplace", href: "/work/hogami", status: "In production · Live product", company: "Leroy Merlin", visual: "home", caption: "Home services · Marketplace" },
-  { title: "Evolver", type: "B2B SaaS", href: "/work/evolver", status: "Shipped · B2B", company: "Evolver", visual: "editorial", caption: "Editorial · Workflow platform" },
+type Project = {
+  title: string;
+  tag: string;
+  href: string;
+  externalHref?: string;
+  status: string;
+  summary: string;
+  visual: string;
+  caption: string;
+  schematic?: "commerce" | "devices";
+  external?: boolean;
+};
+
+const projects: Project[] = [
+  { title: "Telefónica", tag: "Telefónica · Global OTT & STB", href: "/work/telefonica", status: "NDA protected", summary: "Unifying Set-Top Box and OTT experiences across international markets—EPG architecture, stream concurrency, and SVOD/TVOD monetization.", visual: "tv", caption: "Global OTT · EPG · SVOD / TVOD" },
+  { title: "Hogami", tag: "Leroy Merlin · Service Marketplace", href: "/work/hogami", externalHref: "https://hogami.leroymerlin.es/", status: "Live product", summary: "Two-sided home services marketplace reducing booking friction between homeowners and vetted professionals.", visual: "home", caption: "Homeowners ↔ Professionals · Marketplace" },
+  { title: "Mediaset", tag: "Mediaset · Spain × Italy OTT", href: "/work/mediaset", status: "NDA protected", summary: "Cross-border product convergence migrating Mitele into Infinity+ across Spain and Italy.", visual: "stream", caption: "Spain × Italy · Platform migration" },
+  { title: "Evolver", tag: "Evolver · B2B Editorial SaaS", href: "/work/evolver", status: "Shipped · B2B", summary: "B2B editorial publishing platform streamlining high-density workflows for power users.", visual: "editorial", caption: "Editorial · Workflow platform" },
+  { title: "Sorbos", tag: "Sorbos · Global B2B & D2C E-Commerce", href: "https://wearesorbos.com/", status: "Live product", summary: "International e-commerce experience uniting custom B2B wholesale funnels and direct-to-consumer retail.", visual: "home", caption: "B2B Wholesale ↔ D2C Retail · Dual funnel", schematic: "commerce", external: true },
+  { title: "Zapi TV", tag: "Zapi TV · Multi-Device OTT", href: "https://ver.zapitv.com/", status: "Live product", summary: "Live TV, catch-up, and VOD streaming platform across Smart TV (10-foot UI), web, and mobile.", visual: "tv", caption: "Live TV · Catch-up · VOD", schematic: "devices", external: true },
 ];
 
 const advantages = [
-  ["01", "Figma-to-multiplatform prototyping", "Interactive Web, mobile and 10-foot TV prototypes to validate real states, focus behavior and edge cases before engineering commits."],
-  ["02", "Zero-drift design systems", "Automated token audits, component version diffs and release changelogs that protect consistency and remove manual handoff friction."],
-  ["03", "Visual parity & accessibility QA", "Cross-breakpoint build-versus-design checks with WCAG 2.2 AA and screen-reader verification before launch."],
-  ["04", "Evidence-backed decisions", "Source-traceable research synthesis that improves team context, shortens onboarding and aligns decisions to real user needs."],
+  ["01", "Real multi-platform prototypes, faster", "Interactive Web, mobile, and 10-foot TV prototypes built from Figma designs to validate complex states, focus navigation, and edge cases before engineering commits."],
+  ["02", "Zero-drift design systems", "Automated token audits, component version diffs, and release changelogs that eliminate manual specs, protect system consistency, and accelerate handoff."],
+  ["03", "Automated visual & accessibility QA", "Cross-breakpoint build-versus-design verification with WCAG 2.2 AA and native screen-reader checks—catching UI regressions before they reach production."],
+  ["04", "Evidence-backed product alignment", "Source-traceable research and documentation workflows that cut onboarding time, preserve team context, and ground every design decision in verified user insights."],
 ];
 
-function ProjectArtwork({ visual, caption }: { visual: string; caption: string }) {
+function ProjectArtwork({ visual, caption, schematic }: { visual: string; caption: string; schematic?: "commerce" | "devices" }) {
   return (
     <div className={`project-visual project-visual--${visual}`} aria-hidden="true">
       <div className="visual-card">
         <div className="visual-card-top"><span>AN / Product design</span><span>2026</span></div>
-        <div className="visual-card-lines"><span /><span /></div>
+        {schematic === "commerce" ? (
+          <div className="mt-4 grid grid-cols-2 gap-2">
+            <div className="border border-white/20 p-2 text-[8px] uppercase tracking-[.08em] text-white/75">
+              <span className="text-white/45">B2B · Wholesale</span>
+              <p className="mt-2">Catalog → Quote → Order</p>
+            </div>
+            <div className="border border-white/20 p-2 text-[8px] uppercase tracking-[.08em] text-white/75">
+              <span className="text-white/45">D2C · Retail</span>
+              <p className="mt-2">Browse → Cart → Pay</p>
+            </div>
+          </div>
+        ) : schematic === "devices" ? (
+          <div className="mt-4">
+            <div className="flex justify-between gap-1 text-[8px] uppercase tracking-[.08em] text-white/75">
+              <span className="border border-white/20 px-2 py-1">Smart TV</span>
+              <span className="border border-white/20 px-2 py-1">Web</span>
+              <span className="border border-white/20 px-2 py-1">Mobile</span>
+            </div>
+            <div className="mt-2 border border-white/20 p-2 text-[8px] uppercase tracking-[.08em] text-white/75">
+              Live TV · Catch-up · VOD
+            </div>
+          </div>
+        ) : (
+          <div className="visual-card-lines"><span /><span /></div>
+        )}
       </div>
       <div className="visual-caption"><span>{caption}</span><span>Visual placeholder</span></div>
     </div>
@@ -35,7 +74,7 @@ export default function Home() {
           <p className="mono-label">Senior Product Designer · Madrid / International</p>
           <h1 className="hero-name">Ana Núñez</h1>
           <p className="hero-summary">
-            I shape multi-platform OTT ecosystems, complex transactional products, and AI-accelerated design workflows.
+            From global OTT platforms to high-converting e-commerce and B2B tools, I shape scalable products for major brands—combining senior UX strategy with custom AI tooling that compresses prototyping, automates QA and documentation, and multiplies team velocity.
           </p>
           <div className="hero-actions">
             <Link href="#work">Explore selected work ↓</Link>
@@ -61,10 +100,10 @@ export default function Home() {
           </div>
         </div>
         <div className="media-copy">
-          <p className="mono-label">A little about my practice</p>
-          <h2 id="motion-title">Ideas should feel real before they ship.</h2>
+          <p className="mono-label">BEYOND THE SCREEN</p>
+          <h2 id="motion-title">Simple moments, global perspective.</h2>
           <p>
-            I bring strategy and hands-on craft together to help teams explore complexity, test the details, and make confident product decisions.
+            Outside of product flows and design systems, I’m someone who genuinely appreciates the simple things in life—slow mornings, quality time with family and friends, and long walks with my dog. I love traveling to explore new cultures and occasionally trading calm for a healthy dose of adrenaline, like jumping out of a plane.
           </p>
         </div>
       </section>
@@ -79,18 +118,38 @@ export default function Home() {
             <p className="mono-label hidden sm:block">Ownership · Trade-offs · Outcomes</p>
           </div>
           <div className="work-grid">
-            {projects.map((project) => (
-              <Link key={project.title} href={project.href} className="project-link group">
-                <ProjectArtwork visual={project.visual} caption={project.caption} />
-                <div className="project-meta">
-                  <div>
-                    <p>{project.company} · {project.type}</p>
-                    <h3>{project.title}</h3>
+            {projects.map((project) => {
+              const content = (
+                <>
+                  <ProjectArtwork visual={project.visual} caption={project.caption} schematic={project.schematic} />
+                  <div className="project-meta">
+                    <div>
+                      <p>{project.tag}</p>
+                      <h3>{project.title}</h3>
+                      <p>{project.summary}</p>
+                    </div>
+                    <span className="project-status">{project.status} ↗</span>
                   </div>
-                  <span className="project-status">{project.status} ↗</span>
+                </>
+              );
+
+              return project.external ? (
+                <a key={project.title} href={project.href} target="_blank" rel="noreferrer" className="project-link group">
+                  {content}
+                </a>
+              ) : (
+                <div key={project.title} className="project-link group">
+                  <Link href={project.href} className="block">
+                    {content}
+                  </Link>
+                  {project.externalHref && (
+                    <a href={project.externalHref} target="_blank" rel="noreferrer" className="project-status">
+                      External product ↗
+                    </a>
+                  )}
                 </div>
-              </Link>
-            ))}
+              );
+            })}
           </div>
           <Link className="hero-actions mt-10 inline-flex" href="#capabilities">Discover how I work ↓</Link>
         </div>
@@ -100,6 +159,9 @@ export default function Home() {
         <div className="home-section-inner">
           <p className="mono-label">02 / The AI advantage</p>
           <h2 className="section-title mt-3 max-w-3xl">How I multiply team velocity</h2>
+          <p className="mt-4 max-w-3xl text-sm leading-7 text-[#aaa79f]">
+            Custom AI workflows proven in enterprise production—eliminating handoff friction, compressing validation cycles, and raising shipping quality.
+          </p>
           <div className="capability-grid">
             {advantages.map(([number, title, copy]) => (
               <div key={title} className="capability-item">
@@ -112,23 +174,6 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="production-section">
-        <div className="home-section-inner">
-          <p className="mono-label">03 / Selected shipped products</p>
-          <h2 className="section-title mt-3">In the world</h2>
-          <div className="production-grid">
-            {[
-              ["Hogami", "Home-services marketplace connecting homeowners with vetted professionals.", "https://hogami.leroymerlin.es/"],
-              ["Zapi TV", "Live TV, catch-up and VOD across Smart TV, web and mobile.", "https://ver.zapitv.com/"],
-              ["Sorbos", "Global B2B and D2C e-commerce for an edible-straw brand.", "https://wearesorbos.com/"],
-            ].map(([name, copy, url]) => (
-              <a key={name} href={url} target="_blank" rel="noreferrer" className="production-link">
-                <div><h3>{name}</h3><p>{copy}</p></div><span aria-hidden="true">↗</span>
-              </a>
-            ))}
-          </div>
-        </div>
-      </section>
     </>
   );
 }

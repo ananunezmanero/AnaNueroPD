@@ -5,7 +5,6 @@ import { useState } from "react";
 
 const links = [
   ["Work", "/#work"],
-  ["About me", "/about"],
   ["Start a project", "mailto:hello@ananunez.design"],
 ];
 

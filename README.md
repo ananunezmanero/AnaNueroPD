@@ -27,7 +27,6 @@ npm run start
 ## Main routes
 
 - `/` — portfolio home and selected work
-- `/about` — experience, capabilities, and personal introduction
 - `/work/telefonica` — Telefónica OTT case study
 - `/work/mediaset` — Mediaset cross-border migration case study
 - `/work/hogami` — Hogami marketplace case study
