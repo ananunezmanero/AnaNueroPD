@@ -31,6 +31,8 @@ npm run start
 - `/work/mediaset` — Mediaset cross-border migration case study
 - `/work/hogami` — Hogami marketplace case study
 - `/work/evolver` — Evolver editorial platform case study
+- `/work/sorbos` — Sorbos B2B and D2C e-commerce case study
+- `/work/zapi-tv` — Zapi TV multi-device OTT case study
 
 ## Media
 

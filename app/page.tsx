@@ -6,6 +6,7 @@ type Project = {
   tag: string;
   href: string;
   externalHref?: string;
+  liveUrl?: string;
   status: string;
   summary: string;
   visual: string;
@@ -19,8 +20,8 @@ const projects: Project[] = [
   { title: "Hogami", tag: "Leroy Merlin · Service Marketplace", href: "/work/hogami", externalHref: "https://hogami.leroymerlin.es/", status: "Live product", summary: "Two-sided home services marketplace reducing booking friction between homeowners and vetted professionals.", visual: "home", caption: "Homeowners ↔ Professionals · Marketplace" },
   { title: "Mediaset", tag: "Mediaset · Spain × Italy OTT", href: "/work/mediaset", status: "NDA protected", summary: "Cross-border product convergence migrating Mitele into Infinity+ across Spain and Italy.", visual: "stream", caption: "Spain × Italy · Platform migration" },
   { title: "Evolver", tag: "Evolver · B2B Editorial SaaS", href: "/work/evolver", status: "Shipped · B2B", summary: "B2B editorial publishing platform streamlining high-density workflows for power users.", visual: "editorial", caption: "Editorial · Workflow platform" },
-  { title: "Sorbos", tag: "Sorbos · Global B2B & D2C E-Commerce", href: "https://wearesorbos.com/", status: "Live product", summary: "International e-commerce experience uniting custom B2B wholesale funnels and direct-to-consumer retail.", visual: "home", caption: "B2B Wholesale ↔ D2C Retail · Dual funnel", schematic: "commerce", external: true },
-  { title: "Zapi TV", tag: "Zapi TV · Multi-Device OTT", href: "https://ver.zapitv.com/", status: "Live product", summary: "Live TV, catch-up, and VOD streaming platform across Smart TV (10-foot UI), web, and mobile.", visual: "tv", caption: "Live TV · Catch-up · VOD", schematic: "devices", external: true },
+  { title: "Sorbos", tag: "Sorbos · Global B2B & D2C E-Commerce", href: "/work/sorbos", liveUrl: "https://wearesorbos.com/", status: "Live product", summary: "International e-commerce experience uniting custom B2B wholesale funnels and direct-to-consumer retail.", visual: "home", caption: "B2B Wholesale ↔ D2C Retail · Dual funnel", schematic: "commerce" },
+  { title: "Zapi TV", tag: "Zapi TV · Multi-Device OTT", href: "/work/zapi-tv", liveUrl: "https://ver.zapitv.com/", status: "Live product", summary: "Live TV, catch-up, and VOD streaming platform across Smart TV (10-foot UI), web, and mobile.", visual: "tv", caption: "Live TV · Catch-up · VOD", schematic: "devices" },
 ];
 
 const advantages = [
@@ -142,9 +143,9 @@ export default function Home() {
                   <Link href={project.href} className="block">
                     {content}
                   </Link>
-                  {project.externalHref && (
-                    <a href={project.externalHref} target="_blank" rel="noreferrer" className="project-status">
-                      External product ↗
+                  {project.liveUrl && (
+                    <a href={project.liveUrl} target="_blank" rel="noreferrer" className="project-status">
+                      Live product ↗
                     </a>
                   )}
                 </div>
