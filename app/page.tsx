@@ -5,6 +5,7 @@ type Project = {
   title: string;
   tag: string;
   href: string;
+  hidden?: boolean;
   externalHref?: string;
   liveUrl?: string;
   image?: string;
@@ -18,12 +19,12 @@ type Project = {
 };
 
 const projects: Project[] = [
-  { title: "Telefónica", tag: "Telefónica · International OTT & STB", href: "/work/telefonica", status: "NDA protected", summary: "Unified multi-device TV experience across international deployments—EPG, concurrency, monetization, and authentication.", visual: "tv", caption: "Global OTT · EPG · SVOD / TVOD", image: "/images/telefonica.jpg", imageCaption: "Telefónica · OTT & STB" },
-  { title: "Hogami", tag: "Leroy Merlin · Two-Sided Service Marketplace", href: "/work/hogami", externalHref: "https://hogami.leroymerlin.es/", status: "Live product", summary: "A transactional chat and booking engine with structured quotes, counter-offers, scheduling, and protected checkout.", visual: "home", caption: "Homeowners ↔ Professionals · Marketplace", image: "/images/hogami.jpg", imageCaption: "Leroy Merlin · Service Marketplace" },
-  { title: "Mediaset", tag: "Mediaset · Spain × Italy OTT", href: "/work/mediaset", status: "NDA protected", summary: "Cross-border product convergence migrating Mitele into Infinity+ across Spain and Italy.", visual: "stream", caption: "Spain × Italy · Platform migration" },
-  { title: "Evolver", tag: "Evolver · B2B Editorial SaaS", href: "/work/evolver", status: "Shipped · B2B", summary: "B2B editorial publishing platform streamlining high-density workflows for power users.", visual: "editorial", caption: "Editorial · Workflow platform" },
-  { title: "Sorbos", tag: "Sorbos · Global B2B & D2C E-Commerce", href: "/work/sorbos", liveUrl: "https://wearesorbos.com/", status: "Live product", summary: "International e-commerce experience uniting custom B2B wholesale funnels and direct-to-consumer retail.", visual: "home", caption: "B2B Wholesale ↔ D2C Retail · Dual funnel", schematic: "commerce" },
-  { title: "Zapi TV", tag: "Zapi TV · Multi-Device OTT", href: "/work/zapi-tv", liveUrl: "https://ver.zapitv.com/", status: "Live product", summary: "Live TV, catch-up, and VOD streaming platform across Smart TV (10-foot UI), web, and mobile.", visual: "tv", caption: "Live TV · Catch-up · VOD", schematic: "devices" },
+  { title: "Telefónica", tag: "Telefónica · International OTT & STB", href: "/work/telefonica", status: "NDA protected", summary: "Unified multi-device TV experience across international deployments—EPG, concurrency, monetization, and authentication.", visual: "tv", caption: "Global OTT · EPG · SVOD / TVOD", image: "/images/telefonica-cover.jpg", imageCaption: "Telefónica · OTT & STB" },
+  { title: "Hogami", tag: "Leroy Merlin · Two-Sided Service Marketplace", href: "/work/hogami", externalHref: "https://hogami.leroymerlin.es/", status: "Live product", summary: "A transactional chat and booking engine with structured quotes, counter-offers, scheduling, and protected checkout.", visual: "home", caption: "Homeowners ↔ Professionals · Marketplace", image: "/images/hogami-cover.jpg", imageCaption: "Leroy Merlin · Service Marketplace" },
+  { title: "Mediaset", tag: "Mediaset · Spain × Italy OTT", href: "/work/mediaset", status: "NDA protected", summary: "Cross-border product convergence migrating Mitele into Infinity+ across Spain and Italy.", visual: "stream", caption: "Spain × Italy · Platform migration", image: "/images/Infinity.jpg", imageCaption: "Mediaset · Streaming platform" },
+  { title: "Evolver", tag: "Evolver · B2B Editorial SaaS", href: "/work/evolver", status: "Shipped · B2B", summary: "B2B editorial publishing platform streamlining high-density workflows for power users.", visual: "editorial", caption: "Editorial · Workflow platform", hidden: true },
+  { title: "Sorbos", tag: "Sorbos · Sustainable D2C & B2B E-Commerce", href: "/work/sorbos", liveUrl: "https://wearesorbos.com/", status: "Live product", summary: "Education-led e-commerce, multi-pack cart architecture, and a low-friction four-step checkout.", visual: "home", caption: "D2C & B2B · Checkout architecture", image: "/images/Sorbos.jpg", imageCaption: "Sorbos · E-commerce storefront" },
+  { title: "Zapi TV", tag: "Zapi TV · Multi-Device OTT", href: "/work/zapi-tv", liveUrl: "https://ver.zapitv.com/", status: "Live product", summary: "Live TV, catch-up, and VOD streaming platform across Smart TV (10-foot UI), web, and mobile.", visual: "tv", caption: "Live TV · Catch-up · VOD", schematic: "devices", hidden: true },
 ];
 
 const advantages = [
@@ -130,7 +131,7 @@ export default function Home() {
             <p className="mono-label hidden sm:block">Ownership · Trade-offs · Outcomes</p>
           </div>
           <div className="work-grid">
-            {projects.map((project) => {
+            {projects.filter((project) => !project.hidden).map((project) => {
               const content = (
                 <>
                   <ProjectArtwork visual={project.visual} caption={project.caption} schematic={project.schematic} image={project.image} imageCaption={project.imageCaption} />
@@ -163,6 +164,20 @@ export default function Home() {
               );
             })}
           </div>
+          <aside className="mt-16 border border-[#1A1A1A] bg-[#0B0B0B] p-6 sm:p-9 lg:flex lg:items-end lg:justify-between lg:gap-12">
+            <div className="max-w-3xl">
+              <p className="mono-label">Industry recognition · UX Designer · IBC (International Broadcasting Convention)</p>
+              <h3 className="mt-5 text-2xl font-semibold leading-tight tracking-[-0.035em] sm:text-3xl">
+                CSI Magazine Award — Best TV User Experience (#UXEvolver)
+              </h3>
+              <p className="mt-5 text-sm leading-7 text-[#AAA79F]">
+                As UX Designer on UX Evolver, I designed the operator-facing B2B catalog and experience management platform for pay-TV and OTT providers. I architected workflows allowing editorial teams to assemble application screens from reusable modular components, target subscriber segments by region or tier, propagate global component updates, and preview multi-device changes safely before publishing.
+              </p>
+            </div>
+            <span className="mt-6 inline-flex shrink-0 rounded-full border border-[#1A1A1A] px-3 py-2 text-[10px] font-mono uppercase tracking-[.08em] text-[#AAA79F] lg:mt-0">
+              Full case study in curation
+            </span>
+          </aside>
           <Link className="hero-actions mt-10 inline-flex" href="#capabilities">Discover how I work ↓</Link>
         </div>
       </section>
