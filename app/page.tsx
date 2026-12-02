@@ -91,7 +91,7 @@ export default function Home() {
           </p>
           <div className="hero-actions">
             <Link href="#work">Explore selected work ↓</Link>
-            <a href="mailto:hello@ananunez.design">Start a project ↗</a>
+            <a href="mailto:ana.nunez.manero@gmail.com">Start a project ↗</a>
           </div>
         </div>
       </section>

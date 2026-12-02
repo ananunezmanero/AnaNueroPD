@@ -5,7 +5,7 @@ import { useState } from "react";
 
 const links = [
   ["Work", "/#work"],
-  ["Start a project", "mailto:hello@ananunez.design"],
+  ["Start a project", "mailto:ana.nunez.manero@gmail.com"],
 ];
 
 export default function Navbar() {
@@ -26,7 +26,7 @@ export default function Navbar() {
           Ana Núñez
         </Link>
 
-        <a className="nav-availability" href="mailto:hello@ananunez.design">
+        <a className="nav-availability" href="mailto:ana.nunez.manero@gmail.com">
           Available for select projects <span aria-hidden="true">↗</span>
         </a>
 

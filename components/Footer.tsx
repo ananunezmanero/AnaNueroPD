@@ -4,7 +4,7 @@ import { useState } from "react";
 
 export default function Footer() {
   const [copied, setCopied] = useState(false);
-  const email = "hello@ananunez.design";
+  const email = "ana.nunez.manero@gmail.com";
 
   async function copyEmail() {
     await navigator.clipboard.writeText(email);

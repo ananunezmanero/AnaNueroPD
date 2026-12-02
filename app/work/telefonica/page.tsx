@@ -122,7 +122,7 @@ export default function TelefonicaPage() {
       <section className="border-t border-[#E5E5E5] py-16 sm:py-24">
         <p className="mono-label">05. Impact & Retrospective</p>
         <p className="case-copy mt-7">By grounding the redesign in cross-market heuristic analysis, architectural simplification, and iterative user testing with interactive prototypes, we shifted the product from cosmetic grid tweaks to a resilient, accessible multi-platform system—reducing navigation friction and de-risking engineering delivery. Anonymized flows and interactive prototypes can be discussed in a private interview walkthrough.</p>
-        <a href="mailto:hello@ananunez.design?subject=Private%20interview%20walkthrough" className="mt-8 flex min-h-14 items-center justify-between rounded-xl bg-[#111111] px-5 text-sm text-white sm:px-7">Request a private interview walkthrough ↗</a>
+        <a href="mailto:ana.nunez.manero@gmail.com?subject=Private%20interview%20walkthrough" className="mt-8 flex min-h-14 items-center justify-between rounded-xl bg-[#111111] px-5 text-sm text-white sm:px-7">Request a private interview walkthrough ↗</a>
       </section>
     </CaseStudyLayout>
   );
