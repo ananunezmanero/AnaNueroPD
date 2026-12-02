@@ -20,7 +20,7 @@ export default function Footer() {
           <button type="button" onClick={copyEmail} className="min-h-11 rounded-full border border-[#111111] px-4 text-sm transition-colors hover:bg-[#111111] hover:text-white">
             {copied ? "Email copied" : "Copy email"}
           </button>
-          <a className="flex min-h-11 items-center rounded-full px-4 text-sm underline underline-offset-4" href="https://www.linkedin.com" target="_blank" rel="noreferrer">LinkedIn ↗</a>
+          <a className="flex min-h-11 items-center rounded-full px-4 text-sm underline underline-offset-4" href="https://www.linkedin.com/in/ana-nunez-manero-b31786ba/" target="_blank" rel="noreferrer">LinkedIn ↗</a>
         </div>
       </div>
     </footer>
